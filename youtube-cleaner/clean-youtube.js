@@ -24,6 +24,29 @@ function cleanYoutube() {
 
 cleanYoutube();
 
+let cleanScheduled = false;
+
+function scheduleClean() {
+  if (cleanScheduled) {
+    return;
+  }
+  console.log("youtube-cleaner: cleaning scheduled due to DOM mutation...");
+
+  cleanScheduled = true;
+
+  requestAnimationFrame(() => {
+    cleanScheduled = false;
+    cleanYoutube();
+  });
+}
+
+const observer = new MutationObserver(scheduleClean);
+
+observer.observe(document.documentElement, {
+  childList: true,
+  subtree: true,
+});
+
 browser.runtime.onMessage.addListener((message) => {
   if (message.action === "clean-youtube") {
     cleanYoutube();
