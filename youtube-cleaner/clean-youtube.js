@@ -1,11 +1,11 @@
 
 console.log("youtube-cleaner: Removing Shorts and Games from Youtube...");
 function removeShorts() {
-    document.querySelectorAll('a#endpoint[title="Shorts"]')?.forEach(el => el.remove());
+    document.querySelectorAll('a#endpoint[title="Shorts"]')?.forEach(el => el.closest('ytd-guide-entry-renderer').remove());
 
     document
         .querySelectorAll('ytd-rich-shelf-renderer[is-shorts]')
-        .forEach(el => el.closest('ytd-rich-section-renderer').remove());
+        .forEach(el => el.closest('ytd-rich-section-renderer')?.remove());
 }
 
 function removeGames() {
@@ -16,12 +16,17 @@ function removeGames() {
     });
 }
 
-removeShorts();
-removeGames();
+function cleanYoutube() {
+    removeShorts();
+    removeGames();
+
+}
+
+cleanYoutube();
+
 
 browser.runtime.onMessage.addListener((message) => {
     if (message.action === "clean-youtube") {
-        removeShorts();
-        removeGames();
+        cleanYoutube();
     }
 });
