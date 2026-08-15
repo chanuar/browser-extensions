@@ -36,7 +36,29 @@ function scheduleClean() {
   }, 250);
 }
 
-const observer = new MutationObserver(scheduleClean);
+const relevantSelector =
+  "ytd-rich-section-renderer, " +
+  "ytd-rich-shelf-renderer, " +
+  "ytd-guide-entry-renderer, " +
+  "ytd-mini-guide-entry-renderer";
+
+const observer = new MutationObserver((mutations) => {
+  const relevant = mutations.some((mutation) =>
+    [...mutation.addedNodes].some((node) => {
+      if (!(node instanceof HTMLElement)) {
+        return false;
+      }
+
+      return (
+        node.matches(relevantSelector) || node.querySelector(relevantSelector)
+      );
+    }),
+  );
+
+  if (relevant) {
+    scheduleClean();
+  }
+});
 
 observer.observe(document.documentElement, {
   childList: true,
