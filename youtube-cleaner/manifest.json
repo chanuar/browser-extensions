@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Hide-Shorts",
+  "name": "youtube-cleaner",
   "version": "1.0",
-  "description": "Removes all Shorts from Youtube pages.",
+  "description": "Removes all unnecessary (and annoying) elements from Youtube.",
 
   "icons": {
     "48": "icons/hide-shorts-48.png"
@@ -10,7 +10,7 @@
   
   "browser_specific_settings": {
     "gecko": {
-      "id": "hide-shorts@chanuar.com",
+      "id": "youtube-cleaner@chanuar.com",
       "data_collection_permissions": {
         "required": [
           "none"
@@ -24,7 +24,7 @@
         "https://www.youtube.com/*"
       ],
       "js": [
-        "remove-shorts.js"
+        "clean-youtube.js"
       ]
     }
   ]
