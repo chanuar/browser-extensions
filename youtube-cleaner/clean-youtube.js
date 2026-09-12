@@ -65,7 +65,7 @@ observer.observe(document.documentElement, {
   subtree: true,
 });
 
-browser.runtime.onMessage.addListener((message) => {
+chrome.runtime.onMessage.addListener((message) => {
   if (message.action === "clean-youtube") {
     cleanYoutube();
   }

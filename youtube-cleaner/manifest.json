@@ -7,10 +7,11 @@
   "icons": {
     "48": "icons/hide-shorts-48.png"
   },
-   "action": {
+  "action": {
     "default_title": "Clean YouTube"
   },
-    "background": {
+  "background": {
+    "service_worker": "background.js",
     "scripts": [
       "background.js"
     ]
