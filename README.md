@@ -13,6 +13,12 @@ Keep the folders on your computer. After updating the files, click **Reload** on
 
 `youtube-cleaner` automatically removes Shorts and Games from YouTube. You can also click its toolbar button to clean the current YouTube tab.
 
+### GitLab Deploy Focus
+
+Follow the [setup instructions](gitlab-deploy-focus/README.md) to customize the placeholder URL (`https://git.x.com/*`) and job name, then load the `gitlab-deploy-focus` folder. On job pages, it automatically activates when the job heading is exactly `deploy_main` and a **Run job** button is present. It makes that button large and red and hides the other buttons, including links styled as buttons. Ordinary navigation links remain available.
+
+The original **Run job** action still requires your click. Other jobs are unchanged, and the normal UI returns when **Run job** disappears. Matching uses the English **Run job** label. To show all controls again, disable the extension from your browser's extensions page and reload the GitLab tab.
+
 Use the extension folder, not the `.xpi` file. Chrome may warn about the Firefox-only `browser_specific_settings` key; it ignores that key. The shared background configuration requires Chromium 121+ and Firefox/Waterfox based on Firefox 121+.
 
 ## Firefox / Waterfox installation
