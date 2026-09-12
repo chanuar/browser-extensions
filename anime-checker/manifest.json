@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "anime-checker",
+  "version": "1.0",
+  "description": "Comprueba el estado de AnimeAV1.",
+  "icons": {
+    "48": "icons/anime-checker-48.png"
+  },
+  "action": {
+    "default_title": "Estado de AnimeAV1",
+    "default_popup": "popup.html"
+  },
+  "host_permissions": ["https://animeav1.com/*"],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "anime-checker@chanuar.com",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  }
+}

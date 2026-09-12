@@ -1,0 +1,46 @@
+:root {
+  color-scheme: dark;
+  font-family: system-ui, sans-serif;
+  background: #17171c;
+  color: #f5f5f7;
+}
+
+body {
+  margin: 0;
+  min-width: 260px;
+}
+
+main {
+  padding: 20px;
+}
+
+h1 {
+  margin: 0 0 16px;
+  font-size: 20px;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid #34343c;
+  border-radius: 10px;
+  background: #202027;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #e0a100;
+}
+
+.online .dot {
+  background: #35c76f;
+}
+
+.offline .dot {
+  background: #ef5350;
+}
