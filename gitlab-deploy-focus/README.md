@@ -1,10 +1,11 @@
 # GitLab Deploy Focus
 
-Automatically hides other buttons and makes **Run job** large and red on the selected GitLab job page.
+When a pipeline reaches its manual deploy job, this extension gives **Run job** the whole stage. Other buttons disappear until the action is gone. Ordinary navigation links remain available.
 
-Before installing:
+## Set it up
 
-- In `manifest.json`, replace `https://git.x.com/*` with your GitLab URL, keeping `/*` at the end.
-- In `focus.js`, replace `deploy_main` with your exact job name if different.
+1. In `manifest.json`, replace the example GitLab host with yours. Keep the trailing `/*`.
+2. In `focus.js`, set the exact job name. The default is `deploy_main`.
+3. Follow the [browser installation steps](../README.md) and load this folder.
 
-Load this folder from your browser's extensions page using **Developer mode → Load unpacked**. After changes, reload the extension and refresh the GitLab tab. Requires the English **Run job** label.
+The job page needs the English **Run job** label. You launch the job yourself. To restore the original controls, disable the extension and refresh the tab.
